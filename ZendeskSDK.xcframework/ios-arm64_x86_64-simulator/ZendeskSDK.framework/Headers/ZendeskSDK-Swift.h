@@ -406,6 +406,8 @@ SWIFT_CLASS_NAMED("Messaging")
 /// important:
 /// Use your preferred presentation style (push, modal) to present the view.
 /// You must embed the view controller in a UINavigationController if presenting modally.
+/// Present the returned view controller right away.
+/// Getting a new messaging view controller invalidates it, including one for a push notification tap.
 /// note:
 /// If a user exists, their ‘default’ conversation is displayed.
 /// If no user exists, user and conversation are created.
@@ -1387,6 +1389,8 @@ SWIFT_CLASS_NAMED("Messaging")
 /// important:
 /// Use your preferred presentation style (push, modal) to present the view.
 /// You must embed the view controller in a UINavigationController if presenting modally.
+/// Present the returned view controller right away.
+/// Getting a new messaging view controller invalidates it, including one for a push notification tap.
 /// note:
 /// If a user exists, their ‘default’ conversation is displayed.
 /// If no user exists, user and conversation are created.

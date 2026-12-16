@@ -17304,6 +17304,13 @@
         "moduleName": "ZendeskSDK"
       },
       {
+        "kind": "Import",
+        "name": "ZendeskSDKStorage",
+        "printedName": "ZendeskSDKStorage",
+        "declKind": "Import",
+        "moduleName": "ZendeskSDK"
+      },
+      {
         "kind": "TypeDecl",
         "name": "Zendesk",
         "printedName": "Zendesk",
@@ -17783,6 +17790,30 @@
               "AccessControl",
               "RawDocComment"
             ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "invalidateAndClearStorage",
+            "printedName": "invalidateAndClearStorage()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10ZendeskSDK0A0C25invalidateAndClearStorageyyYaKFZ",
+            "mangledName": "$s10ZendeskSDK0A0C25invalidateAndClearStorageyyYaKFZ",
+            "moduleName": "ZendeskSDK",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -21664,6 +21695,13 @@
       },
       {
         "kind": "Import",
+        "name": "ZendeskSDKStorage",
+        "printedName": "ZendeskSDKStorage",
+        "declKind": "Import",
+        "moduleName": "ZendeskSDK"
+      },
+      {
+        "kind": "Import",
         "name": "Foundation",
         "printedName": "Foundation",
         "declKind": "Import",
@@ -22517,14 +22555,14 @@
     {
       "filePath": "\/Users\/admin\/actions-runner\/_work\/native_messaging_sdk_ios\/native_messaging_sdk_ios\/Zendesk\/Zendesk\/Source\/Public\/Zendesk.swift",
       "kind": "StringLiteral",
-      "offset": 1339,
+      "offset": 1364,
       "length": 214,
       "value": "\"The `messaging` instance is `nil` because the Messaging capability is disabled in settings\nor a `MessagingFactory` was not supplied to the `initialize` method\""
     },
     {
       "filePath": "\/Users\/admin\/actions-runner\/_work\/native_messaging_sdk_ios\/native_messaging_sdk_ios\/Zendesk\/Zendesk\/Source\/Public\/Zendesk.swift",
       "kind": "BooleanLiteral",
-      "offset": 19961,
+      "offset": 20652,
       "length": 5,
       "value": "false"
     },
@@ -23091,14 +23129,14 @@
     {
       "filePath": "\/Users\/admin\/actions-runner\/_work\/native_messaging_sdk_ios\/native_messaging_sdk_ios\/Zendesk\/Zendesk\/Source\/Public\/API\/CapabilityInterfaces\/Messaging\/UIKit\/Messaging.swift",
       "kind": "BooleanLiteral",
-      "offset": 3842,
+      "offset": 4170,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/admin\/actions-runner\/_work\/native_messaging_sdk_ios\/native_messaging_sdk_ios\/Zendesk\/Zendesk\/Source\/Internal\/Environment\/Environment.swift",
       "kind": "StringLiteral",
-      "offset": 3010,
+      "offset": 3157,
       "length": 37,
       "value": "\"com.zendesk.zendesk.processingQueue\""
     },

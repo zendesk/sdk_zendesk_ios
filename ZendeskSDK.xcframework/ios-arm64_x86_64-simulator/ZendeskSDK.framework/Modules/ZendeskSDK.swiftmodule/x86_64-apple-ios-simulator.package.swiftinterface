@@ -1,0 +1,706 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2.3 effective-5.10 (swiftlang-6.2.3.3.21 clang-1700.6.3.2)
+// swift-module-flags: -target x86_64-apple-ios16.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name ZendeskSDK -package-name ZendeskSDKStorageCoordination
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.3
+import CoreTelephony
+import Foundation
+import Swift
+import SwiftUI
+import UIKit
+@_exported import ZendeskSDK
+import ZendeskSDKConversationKit
+import ZendeskSDKCoreUtilities
+import ZendeskSDKHTTPClient
+import ZendeskSDKLogger
+import ZendeskSDKStorage
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+extension ZendeskSDK.Zendesk {
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public class func initialize(withChannelKey channelKey: Swift.String, messagingFactory: (any ZendeskSDK.MessagingFactory)? = nil, locale: Swift.String? = nil) async throws -> ZendeskSDK.Zendesk
+  #endif
+  final public func sendPageViewEvent(_ pageView: ZendeskSDK.PageView) async throws
+  final public func loginUser(with jwt: Swift.String) async throws -> ZendeskSDK.ZendeskUser
+  final public func logoutUser() async throws
+}
+public enum InitializationPhase {
+  case notProcessing, processing
+  public static func == (a: ZendeskSDK.InitializationPhase, b: ZendeskSDK.InitializationPhase) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public enum ZendeskEvent {
+  @available(*, deprecated, message: "Use `сonversationUnreadCountChanged` instead.")
+  case unreadMessageCountChanged(currentUnreadCount: Swift.Int)
+  case сonversationUnreadCountChanged(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.ConversationUnreadCountChange)
+  case notificationOpened(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.NotificationOpenedDetails)
+  case authenticationFailed(error: any Swift.Error)
+  case conversationAdded(conversationId: Swift.String)
+  case connectionStatusChanged(connectionStatus: ZendeskSDK.ZendeskConnectionStatus)
+  case sendMessageFailed(error: any Swift.Error)
+  case conversationOpened(id: Foundation.UUID, timestamp: Foundation.Date, conversationId: Swift.String?)
+  case conversationStarted(id: Foundation.UUID, timestamp: Foundation.Date, conversationId: Swift.String)
+  case messagesShown(id: Foundation.UUID, timestamp: Foundation.Date, conversationId: Swift.String, messages: [ZendeskSDK.ZendeskMessage])
+  case conversationWithAgentRequested(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.ConversationWithAgentRequestedDetails)
+  case proactiveMessageDisplayed(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.ProactiveMessageDisplayedDetails)
+  case newConversationButtonClicked(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.NewConversationButtonClickedDetails)
+  case proactiveMessageClicked(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.ProactiveMessageClickedDetails)
+  case notificationDisplayed(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.NotificationDisplayedDetails)
+  case postbackButtonClicked(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.PostbackButtonClickedDetails)
+  case conversationAgentAssigned(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.ConversationAgentAssignedDetails)
+  case conversationServedByAgent(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.ConversationServedByAgentDetails)
+  case messagingOpened(id: Foundation.UUID, timestamp: Foundation.Date)
+  case messagingClosed(id: Foundation.UUID, timestamp: Foundation.Date)
+  case conversationExtensionDisplayed(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.ConversationExtensionDisplayedDetails)
+  case conversationExtensionOpened(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.ConversationExtensionOpenedDetails)
+  case articleClicked(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.ArticleClickedDetails)
+  case articleBrowserClicked(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.ArticleBrowserClickedDetails)
+  case metadataSuccess(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.MetadataSuccessDetails)
+  case metadataFailure(id: Foundation.UUID, timestamp: Foundation.Date, data: ZendeskSDK.MetadataFailureDetails)
+}
+@objc public enum ZDKZendeskEvent : Swift.Int {
+  @available(*, deprecated, message: "Use `сonversationUnreadMessageCountChanged` instead.")
+  case unreadMessageCountChanged
+  case сonversationUnreadMessageCountChanged
+  case notificationOpened
+  case authenticationFailed
+  case conversationAdded
+  case connectionStatusChanged
+  case sendMessageFailed
+  case conversationOpened
+  case conversationStarted
+  case messagesShown
+  case conversationWithAgentRequested
+  case proactiveMessageDisplayed
+  case newConversationButtonClicked
+  case proactiveMessageClicked
+  case notificationDisplayed
+  case postbackButtonClicked
+  case conversationAgentAssigned
+  case conversationServedByAgent
+  case messagingOpened
+  case messagingClosed
+  case conversationExtensionDisplayed
+  case conversationExtensionOpened
+  case articleClicked
+  case articleBrowserClicked
+  case metadataSuccess
+  case metadataFailure
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+extension ZendeskSDK.ZendeskEvent : Swift.Equatable {
+  public static func == (lhs: ZendeskSDK.ZendeskEvent, rhs: ZendeskSDK.ZendeskEvent) -> Swift.Bool
+}
+@objc(ZDKConversationUnreadCountChanged) final public class ConversationUnreadCountChange : ObjectiveC.NSObject {
+  @objc final public let totalUnreadMessagesCount: Swift.Int
+  @objc final public let conversationId: Swift.String?
+  @objc final public let unreadCountInConversation: Swift.Int
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(totalUnreadMessagesCount: Swift.Int, conversationId: Swift.String?, unreadCountInConversation: Swift.Int)
+  #endif
+  @objc deinit
+}
+@objc(ZDKNotificationOpenedDetails) final public class NotificationOpenedDetails : ObjectiveC.NSObject {
+  @objc final public let conversationId: Swift.String
+  @objc public init(conversationId: Swift.String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKNotificationOpened : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.NotificationOpenedDetails
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKConversationOpened : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let conversationId: Swift.String?
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKConversationStarted : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let conversationId: Swift.String
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKMessagesShown : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let conversationId: Swift.String
+  @objc final public let messages: [ZendeskSDK.ZDKZendeskMessage]
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKConversationWithAgentRequested : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.ConversationWithAgentRequestedDetails
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKProactiveMessageDisplayed : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.ProactiveMessageDisplayedDetails
+  @objc deinit
+}
+@objc final public class ConversationWithAgentRequestedDetails : ObjectiveC.NSObject {
+  @objc final public let conversationId: Swift.String
+  public init(conversationId: Swift.String)
+  @objc deinit
+}
+@objc(ZDKProactiveMessageDisplayedDetails) final public class ProactiveMessageDisplayedDetails : ObjectiveC.NSObject {
+  @objc final public let proactiveMessageId: Swift.String
+  @objc final public let campaignId: Swift.String
+  @objc public init(proactiveMessageId: Swift.String, campaignId: Swift.String)
+  @objc deinit
+}
+@objc(ZDKNewConversationButtonClickedDetails) final public class NewConversationButtonClickedDetails : ObjectiveC.NSObject {
+  @objc final public let newConversationSource: ZendeskSDK.NewConversationSource
+  public init(newConversationSource: ZendeskSDK.NewConversationSource)
+  @objc deinit
+}
+@objc public enum NewConversationSource : Swift.Int {
+  case conversationList
+  public var description: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class NewConversationButtonClicked : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.NewConversationButtonClickedDetails
+  @objc deinit
+}
+@objc(ZDKProactiveMessageClickedDetails) final public class ProactiveMessageClickedDetails : ObjectiveC.NSObject {
+  @objc final public let proactiveMessageId: Swift.String
+  @objc final public let campaignId: Swift.String
+  @objc public init(proactiveMessageId: Swift.String, campaignId: Swift.String)
+  @objc deinit
+}
+@objc(ZDKNotificationDisplayedDetails) final public class NotificationDisplayedDetails : ObjectiveC.NSObject {
+  @objc final public let conversationId: Swift.String
+  @objc final public let messageReceivedTimestamp: Swift.Double
+  public init(conversationId: Swift.String, messageReceivedTimestamp: Swift.Double)
+  @objc deinit
+}
+@objc(ZDKPostbackButtonClickedDetails) final public class PostbackButtonClickedDetails : ObjectiveC.NSObject {
+  @objc final public let actionName: Swift.String
+  @objc final public let conversationId: Swift.String
+  @objc public init(actionName: Swift.String, conversationId: Swift.String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKProactiveMessageClicked : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.ProactiveMessageClickedDetails
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKNotificationDisplayed : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.NotificationDisplayedDetails
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKPostbackButtonClicked : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.PostbackButtonClickedDetails
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKConversationAgentAssigned : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.ConversationAgentAssignedDetails
+  @objc deinit
+}
+@objc(ZDKConversationAgentAssignedDetails) final public class ConversationAgentAssignedDetails : ObjectiveC.NSObject {
+  @objc final public let conversationId: Swift.String
+  public init(conversationId: Swift.String)
+  @objc deinit
+}
+@objc(ZDKConversationServedByAgentDetails) final public class ConversationServedByAgentDetails : ObjectiveC.NSObject {
+  @objc final public let agentDisplayName: Swift.String
+  @objc final public let agentId: Swift.String
+  @objc final public let agentMessageSource: ZendeskSDK.AgentMessageSource
+  @objc final public let conversationId: Swift.String
+  public init(agentDisplayName: Swift.String, agentId: Swift.String, agentMessageSource: ZendeskSDK.AgentMessageSource, conversationId: Swift.String)
+  @objc deinit
+}
+@objc public enum AgentMessageSource : Swift.Int, Swift.CustomStringConvertible {
+  case agentWorkspace
+  case agentCopilot
+  public var description: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKMessagingOpened : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKMessagingClosed : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc deinit
+}
+@objc(ZDKConversationExtensionDisplayedDetails) final public class ConversationExtensionDisplayedDetails : ObjectiveC.NSObject {
+  @objc final public let conversationId: Swift.String
+  @objc final public let url: Swift.String
+  @objc public init(conversationId: Swift.String, url: Swift.String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKConversationExtensionDisplayed : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.ConversationExtensionDisplayedDetails
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKConversationExtensionOpened : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.ConversationExtensionOpenedDetails
+  @objc deinit
+}
+@objc final public class ConversationExtensionOpenedDetails : ObjectiveC.NSObject {
+  @objc final public let conversationId: Swift.String
+  @objc final public let url: Swift.String
+  public init(conversationId: Swift.String, url: Swift.String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKArticleClicked : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.ArticleClickedDetails
+  @objc deinit
+}
+@objc(ZDKArticleClickedDetails) final public class ArticleClickedDetails : ObjectiveC.NSObject {
+  @objc final public let articleId: Swift.String
+  @objc final public let articleTitle: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init(articleId: Swift.String, articleTitle: Swift.String?)
+  #endif
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKArticleBrowserClicked : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.ArticleBrowserClickedDetails
+  @objc deinit
+}
+@objc(ZDKArticleBrowserClickedDetails) final public class ArticleBrowserClickedDetails : ObjectiveC.NSObject {
+  @objc final public let url: Swift.String
+  public init(url: Swift.String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKMetadataSuccess : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.MetadataSuccessDetails
+  @objc deinit
+}
+@objc final public class MetadataSuccessDetails : ObjectiveC.NSObject {
+  @objc final public let conversationId: Swift.String
+  public init(conversationId: Swift.String)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only bridging type is deprecated. Swift callers should use addEventObserver(_:_:) instead. This type will be removed in a future SDK version.")
+@objc final public class ZDKMetadataFailure : ObjectiveC.NSObject {
+  @objc final public let id: Foundation.UUID
+  @objc final public let timestamp: Foundation.Date
+  @objc final public let data: ZendeskSDK.MetadataFailureDetails
+  @objc deinit
+}
+@objc final public class MetadataFailureDetails : ObjectiveC.NSObject {
+  @objc final public let conversationId: Swift.String
+  @objc final public let reason: Swift.String
+  public init(conversationId: Swift.String, reason: Swift.String)
+  @objc deinit
+}
+@objc public protocol MessagingFactory {
+  @objc func createMessaging(with parameters: ZendeskSDK.MessagingFactoryParameters) -> ZendeskSDK.Messaging
+}
+public struct ColorTheme : Swift.Equatable, Swift.Hashable {
+  public let primaryColor: UIKit.UIColor
+  public let messageColor: UIKit.UIColor
+  public let actionColor: UIKit.UIColor
+  public let notifyColor: UIKit.UIColor
+  public let inboundMessageColor: UIKit.UIColor?
+  public let systemMessageColor: UIKit.UIColor?
+  public let backgroundColor: UIKit.UIColor?
+  public let elevatedColor: UIKit.UIColor?
+  public let onPrimaryColor: UIKit.UIColor?
+  public let onActionColor: UIKit.UIColor?
+  public let onMessageColor: UIKit.UIColor?
+  public let onBackgroundColor: UIKit.UIColor?
+  public let successColor: UIKit.UIColor?
+  public let dangerColor: UIKit.UIColor?
+  public let onDangerColor: UIKit.UIColor?
+  public let disabledColor: UIKit.UIColor?
+  public let iconColor: UIKit.UIColor?
+  public let actionBackgroundColor: UIKit.UIColor?
+  public let onActionBackgroundColor: UIKit.UIColor?
+  public static func == (a: ZendeskSDK.ColorTheme, b: ZendeskSDK.ColorTheme) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+open class MessagingSwiftUI {
+  public init()
+  open func messagingView() -> SwiftUICore.AnyView
+  open func getUnreadMessageCount() -> Swift.Int
+  open func setConversationFields(_ fields: [Swift.String : Swift.AnyHashable])
+  open func setConversationTags(_ tags: [Swift.String])
+  open func clearConversationFields()
+  open func clearConversationTags()
+  weak public static var delegate: (any ZendeskSDK.MessagingSwiftUIDelegate)?
+  @objc deinit
+}
+@objc(ZDKMessagingDelegate) public protocol MessagingDelegate {
+  @objc func messaging(_ messaging: ZendeskSDK.Messaging, shouldHandleURL url: Foundation.URL, from source: ZendeskSDK.URLSource) -> Swift.Bool
+}
+extension ZendeskSDK.MessagingDelegate {
+  public func messaging(_ messaging: ZendeskSDK.Messaging, shouldHandleURL url: Foundation.URL, from source: ZendeskSDK.URLSource) -> Swift.Bool
+}
+@_hasMissingDesignatedInitializers @objc(ZDKMessagingFactoryParameters) final public class MessagingFactoryParameters : ObjectiveC.NSObject {
+  final public let messagingSettings: ZendeskSDK.MessagingSettings
+  final public let conversationKit: any ZendeskSDKConversationKit.ConversationKit
+  final public let theme: ZendeskSDK.ColorTheme
+  final public let dispatchEvent: ZendeskSDK.DispatchEvent
+  @objc deinit
+}
+extension ZendeskSDK.MessagingFactoryParameters {
+  @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use `messagingSettings` instead. This property will be removed in a future SDK version.")
+  @objc(messagingSettings) final public var messagingSettingsForObjectiveC: ZendeskSDK.ZDKMessagingSettings {
+    @objc get
+  }
+}
+public struct MessagingSettings : Swift.Hashable, Swift.CustomStringConvertible {
+  public let identifier: Swift.String
+  public let integrationId: Swift.String
+  public let enabled: Swift.Bool
+  public let settingsURL: Swift.String
+  public let brand: Swift.String?
+  public let title: Swift.String
+  public let accountDescription: Swift.String?
+  public let logoURL: Swift.String?
+  public static func == (lhs: ZendeskSDK.MessagingSettings, rhs: ZendeskSDK.MessagingSettings) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var description: Swift.String {
+    get
+  }
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+extension ZendeskSDK.MessagingSettings {
+  public var baseURL: Swift.String {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use `MessagingSettings` instead. This type will be removed in a future SDK version.")
+@objc(ZDKMessagingSettings) final public class ZDKMessagingSettings : ObjectiveC.NSObject {
+  final public let identifier: Swift.String
+  final public let integrationId: Swift.String
+  final public let enabled: Swift.Bool
+  final public let settingsURL: Swift.String
+  final public let brand: Swift.String?
+  final public let title: Swift.String
+  final public let accountDescription: Swift.String?
+  final public let logoURL: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc override final public func isEqual(_ object: Any?) -> Swift.Bool
+  #endif
+  @objc override final public var hash: Swift.Int {
+    @objc get
+  }
+  @objc deinit
+}
+public struct ZendeskMessage : Swift.Codable, Swift.Equatable {
+  public let id: Swift.String
+  public let role: ZendeskSDK.ZendeskRole
+  public let timestamp: Foundation.Date
+  public init(id: Swift.String, role: ZendeskSDK.ZendeskRole, timestamp: Foundation.Date)
+  public static func == (a: ZendeskSDK.ZendeskMessage, b: ZendeskSDK.ZendeskMessage) -> Swift.Bool
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use `ZendeskMessage` instead. This type will be removed in a future SDK version.")
+@objc(ZDKZendeskMessage) final public class ZDKZendeskMessage : ObjectiveC.NSObject {
+  @objc final public let id: Swift.String
+  @objc final public let role: ZendeskSDK.ZendeskRole
+  @objc final public let timestamp: Foundation.Date
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc override final public func isEqual(_ object: Any?) -> Swift.Bool
+  #endif
+  @objc override final public var hash: Swift.Int {
+    @objc get
+  }
+  @objc deinit
+}
+public protocol MessagingSwiftUIDelegate : AnyObject {
+  func messaging(_ messaging: ZendeskSDK.MessagingSwiftUI, shouldHandleURL url: Foundation.URL, from source: ZendeskSDK.URLSource) -> Swift.Bool
+}
+extension ZendeskSDK.MessagingSwiftUIDelegate {
+  public func messaging(_ messaging: ZendeskSDK.MessagingSwiftUI, shouldHandleURL url: Foundation.URL, from source: ZendeskSDK.URLSource) -> Swift.Bool
+}
+@_hasMissingDesignatedInitializers @objc final public class Zendesk : ObjectiveC.NSObject {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc final public var messaging: ZendeskSDK.Messaging? {
+    @objc get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public static var instance: ZendeskSDK.Zendesk? {
+    @objc get
+  }
+  #endif
+  public static var initializationPhase: ZendeskSDK.InitializationPhase {
+    get
+  }
+  weak public static var authenticationDelegate: (any ZendeskSDKConversationKit.AuthenticationDelegate)? {
+    get
+    set
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public class func initialize(withChannelKey channelKey: Swift.String, messagingFactory: (any ZendeskSDK.MessagingFactory)? = nil, locale: Swift.String? = nil, completionHandler: @escaping (Swift.Result<ZendeskSDK.Zendesk, any Swift.Error>) -> Swift.Void)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func sendPageViewEvent(_ pageView: ZendeskSDK.PageView, completionHandler: @escaping (Swift.Result<Swift.Void, any Swift.Error>) -> Swift.Void)
+  #endif
+  @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use invalidate(_:) instead. This method will be removed in a future SDK version.")
+  @available(swift, obsoleted: 1.0)
+  @objc public static func invalidate()
+  public static func invalidate(_ clearStorage: Swift.Bool = false)
+  public static func invalidateAndClearStorage() async throws
+  @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use invalidate(_:) instead. This method will be removed in a future SDK version.")
+  @available(swift, obsoleted: 1.0)
+  @objc public static func invalidate(clearStorage: Swift.Bool)
+  final public func addEventObserver(_ observer: Swift.AnyObject, _ completionHandler: @escaping (ZendeskSDK.ZendeskEvent) -> Swift.Void)
+  @objc final public func removeEventObserver(_ observer: Swift.AnyObject)
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func getCurrentUser() -> ZendeskSDK.ZendeskUser?
+  #endif
+  @objc deinit
+}
+extension ZendeskSDK.Zendesk {
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func loginUser(with jwt: Swift.String, completionHandler: ((Swift.Result<ZendeskSDK.ZendeskUser, any Swift.Error>) -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  final public func logoutUser(completionHandler: ((Swift.Result<Swift.Void, any Swift.Error>) -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use loginUser(with:completionHandler:) instead. This method will be removed in a future SDK version.")
+  @available(swift, obsoleted: 1.0)
+  @objc final public func loginUser(with jwt: Swift.String, completionHandler: ((ZendeskSDK.ZDKZendeskUser?, (any Swift.Error)?) -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use logoutUser(completionHandler:) instead. This method will be removed in a future SDK version.")
+  @available(swift, obsoleted: 1.0)
+  @objc final public func logoutUser(completionHandler: (((any Swift.Error)?) -> Swift.Void)? = nil)
+  #endif
+}
+extension ZendeskSDK.Zendesk {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use initialize(withChannelKey:messagingFactory:locale:completionHandler:) instead. This method will be removed in a future SDK version.")
+  @available(swift, obsoleted: 1.0)
+  @objc public static func initialize(channelKey: Swift.String, messagingFactory: (any ZendeskSDK.MessagingFactory)?, completionHandler: ((ZendeskSDK.Zendesk?, (any Swift.Error)?) -> Swift.Void)?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use addEventObserver(_:_:) instead. This method will be removed in a future SDK version.")
+  @available(swift, obsoleted: 1.0)
+  @objc final public func addEventObserver(_ observer: Swift.AnyObject, _ completionHandler: ((ZendeskSDK.ZDKZendeskEvent, Swift.AnyObject?) -> Swift.Void)?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use sendPageViewEvent(_:completionHandler:) instead. This method will be removed in a future SDK version.")
+  @available(swift, obsoleted: 1.0)
+  @objc final public func sendPageViewEvent(_ pageView: ZendeskSDK.ZDKPageView, completionHandler: (((any Swift.Error)?) -> Swift.Void)?)
+  #endif
+}
+extension ZendeskSDK.Zendesk : ZendeskSDKLogger.Loggable {
+  public static var logNamespace: Swift.String {
+    get
+  }
+  public static var logCategory: Swift.String {
+    get
+  }
+}
+@objc(ZDKZendeskRole) public enum ZendeskRole : Swift.Int, Swift.Codable {
+  case user
+  case business
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+public struct ZendeskUser : Swift.Codable {
+  public let id: Swift.String
+  public let externalId: Swift.String
+  public let authenticationType: ZendeskSDKConversationKit.AuthenticationType
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use `ZendeskUser` instead. This type will be removed in a future SDK version.")
+@objc(ZDKZendeskUser) final public class ZDKZendeskUser : ObjectiveC.NSObject {
+  @objc final public let id: Swift.String
+  @objc final public let externalId: Swift.String
+  final public let authenticationType: ZendeskSDKConversationKit.AuthenticationType
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc override final public func isEqual(_ object: Any?) -> Swift.Bool
+  #endif
+  @objc override final public var hash: Swift.Int {
+    @objc get
+  }
+  @objc deinit
+}
+@objc(ZDKURLSource) public enum URLSource : Swift.Int, Swift.RawRepresentable {
+  case text
+  case carousel
+  case file
+  case image
+  case linkMessageAction
+  case webViewMessageAction
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(ZDKDispatchEvent) final public class DispatchEvent : ObjectiveC.NSObject {
+  final public let event: (ZendeskSDK.ZendeskEvent) -> Swift.Void
+  @objc deinit
+}
+@objc(ZDKZendeskConnectionStatus) public enum ZendeskConnectionStatus : Swift.Int {
+  case disconnected = 0
+  case connected = 1
+  case connectingRealtime = 2
+  case connectedRealtime = 3
+  public var stringValue: Swift.String {
+    get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @objc(ZDKMessaging) open class Messaging : ObjectiveC.NSObject {
+  open func messagingViewController(_ messagingScreen: ZendeskSDK.MessagingScreen) -> UIKit.UIViewController
+  @objc open func messagingViewController() -> UIKit.UIViewController
+  @objc open func getUnreadMessageCount() -> Swift.Int
+  @objc open func getUnreadMessageCount(conversationId: Swift.String) -> Swift.Int
+  @objc open func setConversationFields(_ fields: [Swift.String : Swift.AnyHashable])
+  @objc open func setConversationTags(_ tags: [Swift.String])
+  @objc open func clearConversationFields()
+  @objc open func clearConversationTags()
+  @objc weak public static var delegate: (any ZendeskSDK.MessagingDelegate)?
+  @objc open func enableInternalAnalytics(enabled: Swift.Bool = true)
+  @objc override dynamic public init()
+  @objc deinit
+}
+public enum MessagingScreen {
+  case showConversationList
+  case showMostRecentConversation(exitAction: ZendeskSDK.ExitAction)
+  case showNewConversation(exitAction: ZendeskSDK.ExitAction)
+  case showConversation(conversationId: Swift.String?, exitAction: ZendeskSDK.ExitAction)
+}
+public enum ExitAction {
+  case close
+  case returnToConversationList
+  public static func == (a: ZendeskSDK.ExitAction, b: ZendeskSDK.ExitAction) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public struct PageView : Swift.Hashable {
+  public init(pageTitle: Swift.String, url: Swift.String)
+  public static func == (a: ZendeskSDK.PageView, b: ZendeskSDK.PageView) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+@available(*, deprecated, message: "This Objective-C-only API is deprecated. Swift callers should use `PageView` instead. This type will be removed in a future SDK version.")
+@objc(ZDKPageView) final public class ZDKPageView : ObjectiveC.NSObject {
+  @objc public init(pageTitle: Swift.String, url: Swift.String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc override final public func isEqual(_ object: Any?) -> Swift.Bool
+  #endif
+  @objc override final public var hash: Swift.Int {
+    @objc get
+  }
+  @objc deinit
+}
+public protocol MessagingSwiftUIFactory {
+  func createMessaging(with parameters: ZendeskSDK.MessagingFactoryParameters) -> ZendeskSDK.MessagingSwiftUI
+}
+extension ZendeskSDK.InitializationPhase : Swift.Equatable {}
+extension ZendeskSDK.InitializationPhase : Swift.Hashable {}
+extension ZendeskSDK.ZDKZendeskEvent : Swift.Equatable {}
+extension ZendeskSDK.ZDKZendeskEvent : Swift.Hashable {}
+extension ZendeskSDK.ZDKZendeskEvent : Swift.RawRepresentable {}
+extension ZendeskSDK.NewConversationSource : Swift.Equatable {}
+extension ZendeskSDK.NewConversationSource : Swift.Hashable {}
+extension ZendeskSDK.NewConversationSource : Swift.RawRepresentable {}
+extension ZendeskSDK.AgentMessageSource : Swift.Equatable {}
+extension ZendeskSDK.AgentMessageSource : Swift.Hashable {}
+extension ZendeskSDK.AgentMessageSource : Swift.RawRepresentable {}
+extension ZendeskSDK.ZendeskRole : Swift.Equatable {}
+extension ZendeskSDK.ZendeskRole : Swift.Hashable {}
+extension ZendeskSDK.ZendeskRole : Swift.RawRepresentable {}
+extension ZendeskSDK.URLSource : Swift.Equatable {}
+extension ZendeskSDK.URLSource : Swift.Hashable {}
+extension ZendeskSDK.ZendeskConnectionStatus : Swift.Equatable {}
+extension ZendeskSDK.ZendeskConnectionStatus : Swift.Hashable {}
+extension ZendeskSDK.ZendeskConnectionStatus : Swift.RawRepresentable {}
+extension ZendeskSDK.ExitAction : Swift.Equatable {}
+extension ZendeskSDK.ExitAction : Swift.Hashable {}
